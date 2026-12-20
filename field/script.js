@@ -1,0 +1,2 @@
+const links=[...document.querySelectorAll('.project-list a')];
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));}})},{rootMargin:'-25% 0px -60% 0px'});links.forEach(link=>{const target=document.querySelector(link.getAttribute('href'));if(target)observer.observe(target);});}
